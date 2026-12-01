@@ -1,0 +1,46 @@
+[project]
+name = "car-code"
+version = "0.1.0"
+description = "Drive Claude Code by voice from the car: an Android Auto app and a small self-hosted server."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.32,<1",
+    "sqlalchemy[asyncio]>=2.0.36,<2.1",
+    "aiosqlite>=0.20,<1",
+    "pydantic>=2.9,<3",
+    "pydantic-settings>=2.6,<3",
+    "python-multipart>=0.0.18",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=1.55,<3"]
+
+[project.scripts]
+car-code = "car_code.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.25",
+    "httpx>=0.28",
+    "openai>=1.55,<3",
+]
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/car_code"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["android", ".github"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

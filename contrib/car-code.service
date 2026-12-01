@@ -1,0 +1,29 @@
+# systemd user unit for car-code.
+#
+#   mkdir -p ~/.config/systemd/user ~/.config/car-code
+#   cp contrib/car-code.service ~/.config/systemd/user/
+#   cp .env.example ~/.config/car-code/env      # then edit it
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now car-code
+#   loginctl enable-linger "$USER"               # keep running while logged out
+#   journalctl --user -u car-code -f
+[Unit]
+Description=car-code: drive Claude Code by voice from the car
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/car-code/env
+# `uv tool install` and `pipx install` put the command here.
+ExecStart=%h/.local/bin/car-code serve
+# The Claude CLI, git and anything your projects' tests need must be on this PATH.
+# If node lives under nvm, add its bin directory (or set CAR_CODE_CLAUDE_BIN).
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+Restart=on-failure
+RestartSec=5
+# Give running Claude turns time to stop and report.
+TimeoutStopSec=30
+
+[Install]
+WantedBy=default.target

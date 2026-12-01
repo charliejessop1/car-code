@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+
+# Local config
+.env
+
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/dist/
+android/keystore/
+android/local.properties
+*.apk
